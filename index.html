@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoboRecommend - AI Career Path Recommender</title>
+    <!-- Google Fonts: Outfit & Space Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-compass-drafting"></i>
+                </div>
+                <div>
+                    <h1>RoboRecommend</h1>
+                    <p class="tagline">AI Recommendation Logic & Vector Space Simulator</p>
+                </div>
+            </div>
+            <div class="status-indicator">
+                <span class="pulse-dot"></span>
+                <span>Recommendation Pipeline Active</span>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Grid -->
+        <main class="dashboard-grid">
+            
+            <!-- LEFT PANEL: User Input & CLI Terminal -->
+            <section class="left-panel">
+                
+                <!-- Card 1: User Profile & Skills Input -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-user-tag"></i> User Profile (Input)</h2>
+                        <span class="badge">Step 1: User State</span>
+                    </div>
+                    
+                    <div class="input-section">
+                        <!-- Custom skill adding -->
+                        <div class="skills-search-box">
+                            <input type="text" id="skill-input" placeholder="Type a skill and press Enter..." autocomplete="off">
+                            <button type="button" id="add-skill-btn" title="Add skill">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- Selected skills container -->
+                        <div class="selected-container">
+                            <div class="selected-header">
+                                <span>Active User Profile Vector:</span>
+                                <button type="button" class="clear-btn" id="clear-profile-btn">Clear All</button>
+                            </div>
+                            <div class="tags-wrapper" id="selected-skills-container">
+                                <div class="empty-message">No skills selected. Click pre-set skills or type custom ones below!</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Popular/Preset skills tags keyboard -->
+                        <div class="preset-section">
+                            <h3>Popular Tech Skills:</h3>
+                            <div class="preset-tags-cloud" id="preset-skills-container">
+                                <!-- Will be populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Interactive Terminal Simulator -->
+                <div class="card terminal-card">
+                    <div class="terminal-header">
+                        <div class="terminal-title">
+                            <i class="fa-solid fa-terminal"></i>
+                            <span>python3 recommender.py</span>
+                        </div>
+                        <div class="terminal-controls">
+                            <span class="control-dot red"></span>
+                            <span class="control-dot yellow"></span>
+                            <span class="control-dot green"></span>
+                        </div>
+                    </div>
+                    <div class="terminal-body" id="terminal-body">
+                        <div class="terminal-line"><span class="prompt">$</span> python recommender.py</div>
+                        <div class="terminal-line terminal-text-yellow">==============================================================</div>
+                        <div class="terminal-line terminal-text-yellow">🤖 Welcome to the AI Career Path Recommender (RoboRecommend) 🤖</div>
+                        <div class="terminal-line terminal-text-yellow">==============================================================</div>
+                        <div class="terminal-line terminal-text-muted">Waiting for user profile initialization... Select at least 1 skill.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RIGHT PANEL: 4-Step Pipeline & Vector Chart -->
+            <section class="right-panel">
+                
+                <!-- Inner Grid for Pipeline vs Vector Chart -->
+                <div class="visualization-grid">
+                    
+                    <!-- Card 3: 4-Step Recommendation Pipeline -->
+                    <div class="card pipeline-card">
+                        <div class="card-header">
+                            <h2><i class="fa-solid fa-stairs"></i> 4-Step Ranking Pipeline</h2>
+                            <span class="badge">IPO Architecture</span>
+                        </div>
+                        
+                        <div class="pipeline-flow">
+                            <!-- Step 1: Ingestion -->
+                            <div class="pipeline-step active" id="step-ingest">
+                                <div class="step-num">1</div>
+                                <div class="step-header">
+                                    <span class="step-title">Ingestion & Normalization</span>
+                                    <span class="step-desc">lowercase, strip, vocabulary index mapping</span>
+                                </div>
+                                <div class="step-content">
+                                    <div class="ingest-display" id="normalized-skills-display">
+                                        <span class="terminal-text-muted">No inputs to normalize.</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Step 2: Scoring -->
+                            <div class="pipeline-step" id="step-score">
+                                <div class="step-num">2</div>
+                                <div class="step-header">
+                                    <span class="step-title">TF-IDF Vector Space Weighting</span>
+                                    <span class="step-desc">TF = 1/doc_len | IDF = ln(N/df) | TF*IDF</span>
+                                </div>
+                                <div class="step-content">
+                                    <div class="math-table-container">
+                                        <table class="math-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Skill</th>
+                                                    <th>IDF</th>
+                                                    <th>User TF-IDF</th>
+                                                    <th>Top Match TF-IDF</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="math-table-body">
+                                                <tr>
+                                                    <td colspan="4" style="text-align: center;" class="terminal-text-muted">No items computed yet.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Step 3: Sorting -->
+                            <div class="pipeline-step" id="step-sort">
+                                <div class="step-num">3</div>
+                                <div class="step-header">
+                                    <span class="step-title">Cosine Similarity & Sorting</span>
+                                    <span class="step-desc">Angular alignment sorted by descending similarity</span>
+                                </div>
+                                <div class="step-content">
+                                    <div class="leaderboard-list" id="sorting-leaderboard">
+                                        <div class="terminal-text-muted" style="font-size: 0.85rem; text-align: center; padding: 0.5rem 0;">No similarity scoring.</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Step 4: Filtering -->
+                            <div class="pipeline-step" id="step-filter">
+                                <div class="step-num">4</div>
+                                <div class="step-header">
+                                    <span class="step-title">Filtering Top-N Results</span>
+                                    <span class="step-desc">Truncated top 3 recommendations</span>
+                                </div>
+                                <div class="step-content">
+                                    <div class="podium-display" id="podium-display">
+                                        <!-- Podium will be dynamically rendered -->
+                                        <div class="terminal-text-muted" style="font-size: 0.85rem;">Waiting for top recommendations...</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Vector Chart -->
+                    <div class="card vector-card">
+                        <div class="card-header" style="width: 100%;">
+                            <h2><i class="fa-solid fa-circle-nodes"></i> Angular Vector Chart</h2>
+                            <span class="badge">Polar Cosine Projection</span>
+                        </div>
+                        
+                        <div class="canvas-container">
+                            <canvas id="vector-canvas" width="250" height="250"></canvas>
+                        </div>
+                        
+                        <div class="vector-legend">
+                            <div class="legend-item">
+                                <span class="legend-color-label">
+                                    <span class="legend-dot user"></span>
+                                    <strong>User Profile Vector</strong>
+                                </span>
+                                <span class="terminal-text-muted">0.0&deg; (Reference Axis)</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color-label">
+                                    <span class="legend-dot match-1"></span>
+                                    <span id="legend-match-1-text">1st Recommendation</span>
+                                </span>
+                                <span id="legend-match-1-angle" class="terminal-text-muted">--&deg;</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color-label">
+                                    <span class="legend-dot match-2"></span>
+                                    <span id="legend-match-2-text">2nd Recommendation</span>
+                                </span>
+                                <span id="legend-match-2-angle" class="terminal-text-muted">--&deg;</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color-label">
+                                    <span class="legend-dot match-3"></span>
+                                    <span id="legend-match-3-text">3rd Recommendation</span>
+                                </span>
+                                <span id="legend-match-3-angle" class="terminal-text-muted">--&deg;</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5: CSV Editor and Python Exporter Tabs -->
+                <div class="card control-card">
+                    <div class="tabs-header">
+                        <button class="tab-btn active" data-tab="dataset-tab" id="btn-dataset-tab">
+                            <i class="fa-solid fa-database"></i> dataset/raw_skills.csv
+                        </button>
+                        <button class="tab-btn" data-tab="code-tab" id="btn-code-tab">
+                            <i class="fa-solid fa-code"></i> Python Recommender Code
+                        </button>
+                    </div>
+                    
+                    <!-- Tab 1: Dataset Editor -->
+                    <div class="tab-content" id="dataset-tab">
+                        <div class="dataset-editor-layout">
+                            <div class="editor-pane">
+                                <h3>Edit Raw Skills Dataset</h3>
+                                <textarea id="csv-textarea" spellcheck="false"></textarea>
+                                <div class="editor-actions">
+                                    <button type="button" class="btn-primary" id="save-csv-btn">
+                                        <i class="fa-solid fa-circle-check"></i> Apply Dataset Changes
+                                    </button>
+                                    <button type="button" class="btn-secondary" id="reset-csv-btn">
+                                        <i class="fa-solid fa-arrow-rotate-left"></i> Reset Defaults
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="dataset-info-pane">
+                                <h4>Dataset Statistics</h4>
+                                <ul class="dataset-info-list">
+                                    <li>
+                                        <span>Total Careers:</span>
+                                        <span id="stats-careers">10</span>
+                                    </li>
+                                    <li>
+                                        <span>Unique Vocabulary Skills:</span>
+                                        <span id="stats-skills">34</span>
+                                    </li>
+                                    <li>
+                                        <span>Most Frequent Skill:</span>
+                                        <span id="stats-freq-skill">Python</span>
+                                    </li>
+                                </ul>
+                                <div class="terminal-text-muted" style="font-size: 0.78rem; line-height: 1.4; border-top: 1px solid var(--border-color); padding-top: 0.75rem; margin-top: 0.25rem;">
+                                    💡 <strong>Tip:</strong> Adding a skill increases the vocabulary dimensionality. Removing a skill drops it. Modifying this dataset immediately recalculates TF-IDF weights for all items!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tab 2: Python Code Exporter -->
+                    <div class="tab-content hidden" id="code-tab">
+                        <div class="code-viewer-header">
+                            <span>recommender.py (Reference Implementation)</span>
+                            <button id="copy-code-btn" class="btn-icon" title="Copy code">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+                        <pre class="code-block"><code id="python-code-content"># Loading python code...</code></pre>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>&copy; 2026 RoboRecommend. Educational dashboard for supervised recommendation system concepts.</p>
+        </footer>
+    </div>
+
+    <!-- App Logic Script -->
+    <script src="app.js"></script>
+</body>
+</html>
